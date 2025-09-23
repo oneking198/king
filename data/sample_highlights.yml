@@ -1,0 +1,24 @@
+- title: 国务院发布新能源补贴细则
+  time: 2024-05-20 09:30
+  sentiment: 正面
+  impact: 利好新能源车链
+  summary: 新能源汽车购置补贴政策落地，龙头企业预计将获得额外补贴倾斜。
+  tags: [政策, 新能源]
+  link: https://example.com/policy
+  source: 国务院
+- title: 某龙头券商上调半导体行业评级
+  time: 2024-05-20 13:00
+  sentiment: 正面
+  impact: 券商观点
+  summary: 券商研报表示 AI 服务器需求旺盛，建议关注存储、封测子板块。
+  tags: [券商, AI]
+  link: https://example.com/research
+  source: 某券商研报
+- title: 美联储官员讲话偏鹰
+  time: 2024-05-20 23:30
+  sentiment: 负面
+  impact: 外部风险
+  summary: 美联储理事称必要时不排除继续加息，需关注汇率与资金面波动。
+  tags: [宏观, 美联储]
+  link: https://example.com/fed
+  source: 外媒

@@ -1,0 +1,56 @@
+{
+  "title": "每日监控仪表盘示例",
+  "timeline": [
+    {
+      "timestamp": "2024-05-20 09:30",
+      "title": "国务院发布新能源补贴细则",
+      "summary": "新能源车购置补贴政策明确，龙头企业开盘大幅拉升。",
+      "sentiment": 0.72,
+      "tags": ["政策", "新能源"],
+      "link": "https://example.com/policy"
+    },
+    {
+      "timestamp": "2024-05-20 13:00",
+      "title": "头部券商调高半导体行业评级",
+      "summary": "研报指出 AI 服务器拉动上游需求，重点关注存储与封测板块。",
+      "sentiment": 0.48,
+      "tags": ["券商", "AI"],
+      "link": "https://example.com/research"
+    }
+  ],
+  "sentiment_trend": [
+    {"date": "2024-05-16", "sentiment": 0.12},
+    {"date": "2024-05-17", "sentiment": 0.24},
+    {"date": "2024-05-18", "sentiment": 0.18},
+    {"date": "2024-05-19", "sentiment": 0.35},
+    {"date": "2024-05-20", "sentiment": 0.42}
+  ],
+  "keywords": [
+    {"text": "人工智能", "weight": 120},
+    {"text": "算力", "weight": 80},
+    {"text": "中特估", "weight": 65},
+    {"text": "北向资金", "weight": 50},
+    {"text": "新能源", "weight": 95}
+  ],
+  "announcements": [
+    {
+      "time": "2024-05-20 12:30",
+      "company": "中芯国际",
+      "title": "一季度净利润同比增长 30%",
+      "importance": "高",
+      "link": "https://example.com/announcement1"
+    },
+    {
+      "time": "2024-05-20 14:05",
+      "company": "贵州茅台",
+      "title": "系列酒提价 5%",
+      "importance": "中",
+      "link": "https://example.com/announcement2"
+    }
+  ],
+  "market_data": {
+    "provider": "eastmoney",
+    "symbol": "000001.SH",
+    "northbound_board": "NORTHBOUND"
+  }
+}
