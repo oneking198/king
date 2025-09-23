@@ -1,0 +1,9 @@
+jinja2
+pyyaml
+requests
+pandas
+plotly
+streamlit
+wordcloud
+weasyprint
+pdfkit

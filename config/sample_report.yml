@@ -1,0 +1,39 @@
+report:
+  title: "每日市场监控简报"
+  templates:
+    markdown: daily_report.md.j2
+    html: daily_report.html.j2
+  output_formats: ["markdown", "html"]
+  output_dir: output
+
+data:
+  metrics_file: ../data/sample_metrics.yml
+  highlights_file: ../data/sample_highlights.yml
+  keywords:
+    - 人工智能
+    - 新能源
+    - 北向资金
+    - 特斯拉供应链
+
+market_data:
+  provider: eastmoney
+  symbol: 000001.SH
+  northbound_board: NORTHBOUND
+
+wordcloud:
+  enabled: true
+
+notification:
+  enabled: false
+  channel: email
+  params:
+    host: smtp.example.com
+    port: 587
+    username: report@example.com
+    password: app_password
+    sender: report@example.com
+  recipients:
+    - ceo@example.com
+    - analyst@example.com
+  body_format: markdown
+  attachment_formats: [pdf]

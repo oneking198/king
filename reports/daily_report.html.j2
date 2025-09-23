@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>{{ report_title }}</title>
+    <style>
+      body { font-family: "Helvetica Neue", Arial, "Microsoft YaHei", sans-serif; padding: 24px; color: #333; }
+      h1, h2, h3 { color: #0c487b; }
+      table { border-collapse: collapse; width: 100%; margin-bottom: 16px; }
+      table, th, td { border: 1px solid #ddd; }
+      th, td { padding: 8px 12px; text-align: left; }
+      .tag { display: inline-block; padding: 2px 8px; margin: 2px; background-color: #eef2f8; border-radius: 10px; font-size: 12px; }
+      .timeline { border-left: 3px solid #0c487b; margin: 16px 0; padding-left: 16px; }
+      .timeline-item { margin-bottom: 12px; }
+      .timestamp { font-weight: 600; color: #555; }
+      .sentiment-positive { color: #27ae60; }
+      .sentiment-negative { color: #c0392b; }
+      .sentiment-neutral { color: #7f8c8d; }
+      footer { margin-top: 24px; font-size: 12px; color: #999; }
+    </style>
+  </head>
+  <body>
+    <h1>{{ report_title }}</h1>
+    <p>
+      <strong>日期:</strong> {{ report_date }}<br />
+      <strong>生成时间:</strong> {{ generated_at }}
+    </p>
+
+    <h2>市场概览</h2>
+    {% if market_snapshot %}
+    <table>
+      <tbody>
+        <tr><th>主要指数</th><td>{{ market_snapshot.index_name }}</td></tr>
+        <tr><th>收盘价</th><td>{{ market_snapshot.close }}</td></tr>
+        <tr><th>涨跌幅</th><td>{{ market_snapshot.change_percent }}%</td></tr>
+        <tr><th>成交额</th><td>{{ market_snapshot.turnover }}</td></tr>
+        <tr><th>北向资金净流入</th><td>{{ market_snapshot.northbound_flow }}</td></tr>
+        {% if market_snapshot.additional %}
+        {% for name, value in market_snapshot.additional.items() %}
+        <tr><th>{{ name }}</th><td>{{ value }}</td></tr>
+        {% endfor %}
+        {% endif %}
+      </tbody>
+    </table>
+    {% else %}
+    <p>尚未采集市场数据，请检查数据提供商配置。</p>
+    {% endif %}
+
+    <h2>核心指标</h2>
+    {% if metrics %}
+    {% for section, entries in metrics.items() %}
+    <h3>{{ section }}</h3>
+    <ul>
+      {% for item in entries %}
+      <li>
+        <strong>{{ item.name }}:</strong> {{ item.value }}
+        {% if item.delta is not none %}<em> (较前日 {{ item.delta }})</em>{% endif %}
+        {% if item.comment %}<div>{{ item.comment }}</div>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+    {% endfor %}
+    {% else %}
+    <p>暂无指标数据。</p>
+    {% endif %}
+
+    <h2>重点事件</h2>
+    {% if highlights %}
+    <div class="timeline">
+      {% for event in highlights %}
+      <div class="timeline-item">
+        <div class="timestamp">{{ event.time }} · {{ event.title }}</div>
+        <div class="sentiment-{{ event.sentiment|default('neutral')|lower }}">
+          情绪: {{ event.sentiment or 'N/A' }} | 影响: {{ event.impact or '未知' }}
+        </div>
+        <p>{{ event.summary }}</p>
+        {% if event.source %}<a href="{{ event.link }}" target="_blank" rel="noopener">查看原文</a>{% endif %}
+        <div>
+          {% for tag in event.tags or [] %}
+          <span class="tag">{{ tag }}</span>
+          {% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p>暂无重点事件记录。</p>
+    {% endif %}
+
+    <h2>关键词词云</h2>
+    {% if keywords_image %}
+    <img src="{{ keywords_image }}" alt="关键词词云" style="max-width:100%;" />
+    {% elif keywords %}
+    <p>{{ keywords|join(' ') }}</p>
+    {% else %}
+    <p>暂无关键词数据。</p>
+    {% endif %}
+
+    <footer>
+      报告生成脚本: src/reporting/generate_daily.py · 数据更新时间: {{ data_timestamp }}
+    </footer>
+  </body>
+</html>

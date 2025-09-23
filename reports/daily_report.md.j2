@@ -1,0 +1,64 @@
+# {{ report_title }}
+
+- **日期**: {{ report_date }}
+- **生成时间**: {{ generated_at }}
+
+## 市场概览
+{% if market_snapshot %}
+| 指标 | 数值 |
+| --- | --- |
+| 主要指数 | {{ market_snapshot.index_name }} |
+| 收盘价 | {{ market_snapshot.close }} |
+| 涨跌幅 | {{ market_snapshot.change_percent }}% |
+| 成交额 | {{ market_snapshot.turnover }} |
+| 北向资金净流入 | {{ market_snapshot.northbound_flow }} |
+{% if market_snapshot.additional %}
+{% for name, value in market_snapshot.additional.items() %}
+| {{ name }} | {{ value }} |
+{% endfor %}
+{% endif %}
+{% else %}
+> 尚未采集市场数据，请检查数据提供商配置。
+{% endif %}
+
+## 核心指标
+{% if metrics %}
+{% for section, entries in metrics.items() %}
+### {{ section }}
+{% for item in entries %}
+- **{{ item.name }}**: {{ item.value }}{% if item.delta is not none %} _(较前日 {{ item.delta }})_{% endif %}
+{% if item.comment %}  \
+  {{ item.comment }}
+{% endif %}
+{% endfor %}
+{% endfor %}
+{% else %}
+> 暂无指标数据。
+{% endif %}
+
+## 重点事件
+{% if highlights %}
+{% for event in highlights %}
+### {{ loop.index }}. {{ event.title }}
+- **时间**: {{ event.time }}
+- **情绪**: {{ event.sentiment or 'N/A' }}
+- **影响**: {{ event.impact or '未知' }}
+- **摘要**: {{ event.summary }}
+{% if event.source %}- **来源**: [{{ event.source }}]({{ event.link }}){% endif %}
+{% if event.tags %}- **标签**: {{ event.tags|join(', ') }}{% endif %}
+{% endfor %}
+{% else %}
+> 暂无重点事件记录。
+{% endif %}
+
+## 关键词词云
+{% if keywords %}
+{{ keywords|join(' ') }}
+{% else %}
+> 暂无关键词数据。
+{% endif %}
+
+## 附录
+- 报告生成脚本: `src/reporting/generate_daily.py`
+- 数据更新时间: {{ data_timestamp }}
+
