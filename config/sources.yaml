@@ -1,0 +1,24 @@
+sources:
+  - name: world_news
+    api_base_url: https://news.example.com/v1/articles
+    frequency_minutes: 30
+    auth:
+      type: api_key
+      header_name: X-API-Key
+      token_env: NEWS_API_KEY
+      user_agent_env: DEFAULT_USER_AGENT
+  - name: coastal_weather
+    api_base_url: https://weather.example.com/api
+    frequency_minutes: 60
+    auth:
+      type: cookie
+      header_name: Cookie
+      cookie_env: SESSION_COOKIE
+      user_agent_env: DEFAULT_USER_AGENT
+  - name: city_events
+    api_base_url: https://events.example.com/graphql
+    frequency_minutes: 120
+    auth:
+      type: api_key
+      header_name: Authorization
+      token_env: EVENTS_API_TOKEN

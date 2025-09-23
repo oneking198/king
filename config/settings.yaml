@@ -1,0 +1,10 @@
+app:
+  name: King Data Orchestrator
+  environment: development
+  timezone: UTC
+scheduler:
+  default_frequency_minutes: 30
+  max_concurrency: 4
+logging:
+  level: INFO
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
